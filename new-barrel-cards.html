@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새로운 통나무통 · 젖소의 아미노산은 어디로 가는가</title>
+<style>
+/* Card-news layout on a white page. Holstein spots live in an absolute layer behind the card column;
+   cards are opaque white so the spots only show in the side margins. */
+:root{
+  color-scheme:light;
+  --page:#FFFFFF;
+  --card:#FFFFFF;
+  --ink:#1B1B1B;
+  --muted:#5F5F5F;
+  --line:#E3E1DC;
+  --soft:#F6F4F0;
+  --spot:#1E1E1E;
+  --accent:#C24D68;        /* cow-nose pink, used only for small UI accents */
+  --accent-soft:#FBEDF0;
+  --g1:#f47230;            /* Group 1 */
+  --g2:#257de0;            /* Group 2 */
+  --g1-soft:#FFF1EA;
+  --g2-soft:#EAF2FC;
+  --f:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page)}
+body{color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+
+/* spots layer */
+.spots{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.spots svg{position:absolute;display:block}
+.spots path{fill:var(--spot)}
+
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:40px 18px 80px;display:flex;flex-direction:column;gap:28px}
+
+/* header */
+.mast{background:var(--card);border-radius:22px;padding:6px 4px 4px}
+.eyebrow{font-size:12.5px;letter-spacing:.08em;color:var(--muted)}
+.mast h1{margin:6px 0 8px;font-size:clamp(30px,7vw,44px);line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.mast p{margin:0;color:var(--muted)}
+
+/* nav */
+.toc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+.toc b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.toc ol{margin:0;padding-left:1.3em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;font-size:14.5px}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{color:var(--accent);outline:none}
+
+/* card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 1px 0 rgba(0,0,0,.02),0 8px 28px rgba(0,0,0,.05);overflow:hidden;scroll-margin-top:16px}
+.top{padding:26px 26px 18px}
+.no{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.no span:first-child{font-weight:700;color:var(--accent);letter-spacing:.04em}
+.card h2{margin:0;font-size:clamp(22px,5.2vw,28px);line-height:1.38;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:12px 0 0;font-size:16.5px;color:#333}
+.body{padding:4px 26px 26px;display:flex;flex-direction:column;gap:14px}
+.body p{margin:0}
+.body ul,.body ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
+.src{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.note{font-size:13.5px;color:var(--muted)}
+.hl{background:linear-gradient(transparent 62%,var(--accent-soft) 62%);font-weight:700}
+.big{font-size:clamp(40px,11vw,58px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.big small{font-size:.38em;font-weight:700;color:var(--muted);margin-left:4px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.pill.g1{background:var(--g1-soft);color:#A8461A}
+.pill.g2{background:var(--g2-soft);color:#1B5DAA}
+.pill.warn{background:var(--accent-soft);color:#9B2F49}
+.callout{border-radius:16px;padding:14px 16px;background:var(--soft);font-size:15px}
+.callout strong{display:block;margin-bottom:2px}
+
+/* cover */
+.cover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cover .no span:first-child{color:#F4B7C5}
+.cover .no{color:#BDBDBD}
+.cover .lead{color:#E9E9E9}
+.cover .body{color:#EDEDED}
+.cover .callout{background:#2A2A2A;color:#F1F1F1}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;font-weight:700;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.over{font-weight:800;color:#9B2F49}
+.g1row td:first-child{border-left:4px solid var(--g1)}
+.g2row td:first-child{border-left:4px solid var(--g2)}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14.5px}
+.flow span{padding:6px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.flow span.k{background:var(--accent-soft);border-color:#EFC4CF;font-weight:700}
+.flow i{font-style:normal;color:var(--muted)}
+
+/* two columns */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo > div{border-radius:16px;padding:14px 16px}
+.duo .a{background:var(--g1-soft)}
+.duo .b{background:var(--g2-soft)}
+.duo h3{margin:0 0 6px;font-size:16px}
+.duo p{font-size:14.5px}
+
+/* charts */
+.viz{border:1px solid var(--line);border-radius:16px;padding:14px 12px 8px}
+.viz-t{margin:0 4px 2px;font-size:14px;font-weight:700}
+.viz-s{margin:0 4px 8px;font-size:12.5px;color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:0 4px 6px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.viz svg{display:block;width:100%;height:auto;overflow:visible}
+.viz text{font-family:var(--f);font-size:12px;fill:var(--muted)}
+.viz text.c{fill:var(--ink);font-size:12.5px}
+.viz text.v{fill:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.viz .grid{stroke:#ECEAE6;stroke-width:1}
+.viz .ref{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4}
+.viz .b1{fill:var(--g1)} .viz .b2{fill:var(--g2)}
+details{font-size:13px;color:var(--muted)}
+details summary{cursor:pointer;padding:2px 4px}
+details .tbl{margin-top:6px}
+
+/* barrel illustration */
+.barrel{display:block;width:100%;height:auto}
+.barrel text{font-family:var(--f);font-size:12.5px;fill:var(--ink)}
+.barrel .sub{fill:var(--muted);font-size:11.5px}
+
+.steps{counter-reset:s;list-style:none;padding:0 !important}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+
+.refs{font-size:13px;color:var(--muted);padding-left:1.2em;margin:0;display:flex;flex-direction:column;gap:5px}
+footer{text-align:center;font-size:12.5px;color:var(--muted);background:var(--card);border-radius:12px;padding:6px}
+
+@media (max-width:520px){
+  body{font-size:15.5px}
+  .top{padding:22px 20px 14px}
+  .body{padding:2px 20px 22px}
+  .duo{grid-template-columns:1fr}
+  .toc ol{grid-template-columns:1fr}
+}
+@media print{.spots{display:none}.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="spots" id="spots" aria-hidden="true"></div>
+
+<main class="wrap">
+
+<header class="mast">
+  <span class="eyebrow">학술부 교육 · 카드뉴스 · 2026.12</span>
+  <h1>새로운 통나무통</h1>
+  <p>젖소가 먹은 아미노산은 어디로 가서, 무엇이 유단백을 정하고, 무엇이 질소로 새는가. 최근 두 편의 논문으로 기존 통나무 이론을 다시 그려 봅니다.</p>
+</header>
+
+<nav class="toc" aria-label="차례">
+  <b>차례</b>
+  <ol>
+    <li><a href="#c01">젖소에게 아미노산이란</a></li>
+    <li><a href="#c02">아미노산은 어디서 오나</a></li>
+    <li><a href="#c03">기존 통나무통</a></li>
+    <li><a href="#c04">새로운 통나무통</a></li>
+    <li><a href="#c05">두 그룹의 아미노산</a></li>
+    <li><a href="#c06">여유가 있나 없나</a></li>
+    <li><a href="#c07">간이라는 거름망</a></li>
+    <li><a href="#c08">메티오닌의 추가 구멍</a></li>
+    <li><a href="#c09">"목표를 넘는다"의 뜻</a></li>
+    <li><a href="#c10">생산성이 높아지면</a></li>
+    <li><a href="#c11">Group 1이 모자라면</a></li>
+    <li><a href="#c12">고능력우의 통</a></li>
+    <li><a href="#c13">빠듯해지면 젖소는</a></li>
+    <li><a href="#c14">길게 보면</a></li>
+    <li><a href="#c15">정리</a></li>
+  </ol>
+</nav>
+
+<!-- 00 COVER -->
+<article class="card cover" id="c00">
+  <div class="top">
+    <div class="no"><span>00</span><span>핵심 메시지</span></div>
+    <h2>유단백의 수위는 짧은 판이 정하고, 질소는 넘치는 판에서 샌다.</h2>
+    <p class="lead">그래서 짧은 판은 채우고, 넘치는 판은 줄인다.</p>
+  </div>
+  <div class="body">
+    <div class="callout"><strong>이번 이야기의 두 논문</strong>
+      Martineau 등 (2026) · 장기별 아미노산 흐름과 이용효율 메타분석 (J. Dairy Sci. 109:6941)<br>
+      Carneiro 등 (2025) · 브라질 상업 농장 89개 우군의 생산 수준별 아미노산 효율 (JDS Commun. 6:65)
+    </div>
+  </div>
+</article>
+
+<!-- 01 -->
+<article class="card" id="c01">
+  <div class="top">
+    <div class="no"><span>01</span><span>젖소에게 아미노산이란</span></div>
+    <h2>젖소에게 아미노산은 우유 단백질의 재료이면서, 남으면 질소로 빠져나가는 것이다.</h2>
+  </div>
+  <div class="body">
+    <ul>
+      <li>단백질은 아미노산이 이어진 사슬입니다. 소는 사료 단백질을 아미노산으로 분해해 흡수한 뒤, 다시 우유 단백질(카제인 등)로 조립합니다.</li>
+      <li><strong>필수아미노산(EAA)</strong>은 몸에서 충분히 만들지 못해 공급해야 하는 아미노산입니다. 이 이야기는 NASEM이 효율을 계산하는 9종(His, Ile, Leu, Lys, Met, Phe, Thr, Trp, Val)을 다룹니다.</li>
+      <li>쓰고 남은 아미노산은 분해되어 질소(N)가 요소로 바뀌고, 결국 오줌으로 나갑니다.</li>
+    </ul>
+    <div>
+      <div class="big">약 25<small>%</small></div>
+      <p class="note">젖소가 먹은 N 중 우유로 가는 몫. 시험 처리 평균 북미 24.7%, 북유럽 27.7% (Huhtanen &amp; Hristov, 2009)</p>
+    </div>
+    <div class="callout"><strong>그래서 질문은 둘입니다</strong>무엇이 유단백의 양을 정하는가? 그리고 남는 아미노산은 어디서 질소가 되는가?</div>
+  </div>
+</article>
+
+<!-- 02 -->
+<article class="card" id="c02">
+  <div class="top">
+    <div class="no"><span>02</span><span>아미노산의 출처</span></div>
+    <h2>젖소가 쓰는 아미노산은 두 곳에서 온다. 사료, 그리고 반추위 미생물.</h2>
+  </div>
+  <div class="body">
+    <div class="flow" aria-label="아미노산 공급 흐름">
+      <span>사료 단백질</span><i>→</i><span>반추위</span><i>→</i><span>소장 흡수</span><i>→</i><span>문맥</span><i>→</i><span class="k">간</span><i>→</i><span>유선</span><i>→</i><span>우유</span>
+    </div>
+    <div class="duo">
+      <div class="a" style="background:var(--soft)"><h3>사료에서 온 아미노산</h3><p>반추위에서 분해되지 않고 넘어온 단백질(RUP)이 소장에서 소화됩니다.</p></div>
+      <div class="b" style="background:var(--soft)"><h3>반추위에서 온 아미노산</h3><p>분해된 사료 단백질과 질소로 미생물이 자라고, 그 미생물 단백질이 소장으로 넘어갑니다.</p></div>
+    </div>
+    <p>두 가지를 합쳐 소장에서 흡수되는 단백질을 <strong>대사단백질(MP)</strong>이라고 합니다. 흡수된 아미노산은 문맥을 타고 <span class="hl">간을 먼저 거친 뒤</span> 유선으로 갑니다. 이 순서가 뒤에서 중요해집니다.</p>
+  </div>
+</article>
+
+<!-- 03 -->
+<article class="card" id="c03">
+  <div class="top">
+    <div class="no"><span>03</span><span>기존 통나무통</span></div>
+    <h2>가장 짧은 판 하나가 물의 높이를 정한다.</h2>
+  </div>
+  <div class="body">
+    <svg class="barrel" viewBox="0 0 600 230" role="img" aria-label="기존 통나무통: 판 높이가 다르고 가장 짧은 판에서 물이 넘친다">
+      <rect x="140" y="175" width="320" height="10" rx="3" fill="#D9D4CB"/>
+            <g fill="#C8A98A" stroke="#8E7356" stroke-width="1.5">
+        <rect x="150" y="40" width="32" height="138" rx="3"/>
+        <rect x="186" y="58" width="32" height="120" rx="3"/>
+        <rect x="222" y="30" width="32" height="148" rx="3"/>
+        <rect x="258" y="128" width="32" height="50" rx="3" fill="#E7C2A9"/>
+        <rect x="294" y="48" width="32" height="130" rx="3"/>
+        <rect x="330" y="70" width="32" height="108" rx="3"/>
+        <rect x="366" y="36" width="32" height="142" rx="3"/>
+        <rect x="402" y="62" width="32" height="116" rx="3"/>
+      </g>
+      <rect x="150" y="130" width="284" height="48" fill="#5A9BE0" opacity=".38"/>
+      <path d="M274 126 C270 112 300 100 312 116" fill="none" stroke="#5A9BE0" stroke-width="3" stroke-linecap="round"/>
+      <text x="274" y="210" text-anchor="middle">가장 짧은 판</text>
+      <text x="274" y="225" text-anchor="middle" class="sub">제1 제한 아미노산</text>
+      <text x="480" y="140" class="sub">수위 = 유단백</text>
+    </svg>
+    <ul>
+      <li>가장 부족한 아미노산 하나(제1 제한 아미노산)가 단백질 합성량을 정한다는 생각입니다.</li>
+      <li>옥수수·대두 중심 사료에서는 메티오닌이 그 짧은 판으로 흔히 꼽혀 왔습니다.</li>
+      <li><strong>여전히 맞는 것</strong>: 부족한 아미노산이 생산을 막는다는 핵심 원리.</li>
+    </ul>
+    <p class="note">그런데 젖소의 몸속을 실제로 재 보니, 판마다 사정이 달랐습니다.</p>
+  </div>
+</article>
+
+<!-- 04 -->
+<article class="card" id="c04">
+  <div class="top">
+    <div class="no"><span>04</span><span>새로운 통나무통</span></div>
+    <h2>판은 두 종류이고, 통 앞에는 거름망이 있으며, 통의 크기는 생산성에 따라 커진다.</h2>
+  </div>
+  <div class="body">
+    <svg class="barrel" viewBox="0 0 600 260" role="img" aria-label="새로운 통나무통: 짧은 Group 1 판, 긴 Group 2 판, 넘친 물이 오줌 질소로 흐르는 관, 통 앞의 간 거름망">
+      <!-- liver filter -->
+      <path d="M30 40 L110 40 L90 80 L50 80 Z" fill="#F3E7E0" stroke="#B6957F" stroke-width="1.5"/>
+      <text x="70" y="30" text-anchor="middle">간 (거름망)</text>
+      <path d="M70 82 C70 110 120 120 150 130" fill="none" stroke="#5A9BE0" stroke-width="3" marker-end="url(#ar)"/>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5A9BE0"/></marker></defs>
+      <!-- barrel -->
+      <rect x="160" y="200" width="300" height="10" rx="3" fill="#D9D4CB"/>
+            <g stroke-width="1.5">
+        <rect x="170" y="120" width="30" height="83" rx="3" fill="var(--g1)" stroke="#A8461A"/>
+        <rect x="204" y="124" width="30" height="79" rx="3" fill="var(--g1)" stroke="#A8461A"/>
+        <rect x="238" y="118" width="30" height="85" rx="3" fill="var(--g1)" stroke="#A8461A"/>
+        <rect x="272" y="60" width="30" height="143" rx="3" fill="var(--g2)" stroke="#1B5DAA"/>
+        <rect x="306" y="50" width="30" height="153" rx="3" fill="var(--g2)" stroke="#1B5DAA"/>
+        <rect x="340" y="66" width="30" height="137" rx="3" fill="var(--g2)" stroke="#1B5DAA"/>
+        <rect x="374" y="56" width="30" height="147" rx="3" fill="var(--g2)" stroke="#1B5DAA"/>
+        <rect x="408" y="72" width="30" height="131" rx="3" fill="var(--g2)" stroke="#1B5DAA"/>
+      </g>
+      <rect x="170" y="126" width="268" height="77" fill="#5A9BE0" opacity=".38"/>
+      <text x="446" y="132" class="sub">수위 = 유단백</text>
+      <!-- Met hole -->
+      <circle cx="219" cy="168" r="5" fill="#fff" stroke="#A8461A" stroke-width="1.5"/>
+      <path d="M214 168 C200 170 196 182 190 196" fill="none" stroke="#5A9BE0" stroke-width="2" stroke-dasharray="3 3"/>
+      <text x="168" y="232">Met의 추가 구멍</text>
+      <!-- overflow pipe from group 2 -->
+      <path d="M440 100 C480 100 500 110 520 140 L520 210" fill="none" stroke="#8C8C8C" stroke-width="6" stroke-linecap="round"/>
+      <path d="M520 214 L520 226" stroke="#E0B341" stroke-width="5" stroke-linecap="round"/>
+      <text x="520" y="248" text-anchor="middle">오줌 N</text>
+      <text x="200" y="112" text-anchor="middle" class="sub">Group 1</text>
+      <text x="355" y="42" text-anchor="middle" class="sub">Group 2</text>
+    </svg>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>기존 통나무통</th><th>새로운 통나무통</th></tr></thead>
+      <tbody>
+        <tr><td><strong>판</strong></td><td>모두 같은 판</td><td>짧고 빠듯한 판(Group 1)과 길고 넘치는 판(Group 2)</td></tr>
+        <tr><td><strong>수위</strong></td><td>가장 짧은 판 하나</td><td>주로 Group 1 (보통 Met, His가 먼저)</td></tr>
+        <tr><td><strong>넘친 물</strong></td><td>그냥 버려짐</td><td>남는 Group 2가 분해되어 오줌 N으로</td></tr>
+        <tr><td><strong>통 앞</strong></td><td>고려 안 함</td><td>간이 Group 1을 먼저 걸러냄</td></tr>
+        <tr><td><strong>메티오닌</strong></td><td>다른 판과 같음</td><td>간에서 쓰이는 몫만큼 구멍이 하나 더</td></tr>
+        <tr><td><strong>통 크기</strong></td><td>고정</td><td>생산성이 높을수록 커짐</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</article>
+
+<!-- 05 -->
+<article class="card" id="c05">
+  <div class="top">
+    <div class="no"><span>05</span><span>두 그룹</span></div>
+    <h2>필수아미노산은 몸속에서 쓰이는 방식에 따라 두 그룹으로 나뉜다.</h2>
+  </div>
+  <div class="body">
+    <div class="duo">
+      <div class="a"><h3><span class="pill g1">Group 1</span></h3><p><strong>His, Met, Phe</strong> (Trp)<br>유선이 흡수한 만큼 그대로 우유로 보냅니다. 남는 몫이 거의 없고, 분해는 주로 <strong>간</strong>에서 일어납니다.</p></div>
+      <div class="b"><h3><span class="pill g2">Group 2</span></h3><p><strong>Ile, Leu, Val, Lys, Thr</strong><br>우유로 나가는 것보다 더 많이 흡수합니다. 남는 몫은 <strong>유선, 근육, 소화관</strong>에서 분해되거나 다른 합성에 쓰입니다.</p></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>아미노산</th><th>주된 분해 장소 (비유 31일 이후)</th></tr></thead>
+      <tbody>
+        <tr class="g1row"><td>His, Met, Phe</td><td>간</td></tr>
+        <tr class="g2row"><td>Ile, Leu, Val</td><td>소화관, 근육 등 말초조직, 유선 (간은 거의 없음)</td></tr>
+        <tr class="g2row"><td>Lys</td><td>간 17%, 유선 45%, 말초조직 38%</td></tr>
+        <tr class="g2row"><td>Thr</td><td>소화관 34%, 간 57%, 유선 8%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">유선에서 남는 BCAA와 Lys는 모두 에너지로 타 버리는 것은 아니고, 비필수아미노산 합성의 질소 공급원이나 지방·탄수화물 합성의 탄소 골격으로도 쓰일 수 있습니다.</p>
+    <p class="src">Martineau 등 (2026) 결론 및 고찰. Trp는 자료가 부족해 저자들이 해석에서 제외.</p>
+  </div>
+</article>
+
+<!-- 06 -->
+<article class="card" id="c06">
+  <div class="top">
+    <div class="no"><span>06</span><span>여유가 있나 없나</span></div>
+    <h2>간을 지난 뒤, Group 1은 우유를 만들 만큼만 남고 Group 2는 남아돈다.</h2>
+  </div>
+  <div class="body">
+    <div class="viz">
+      <p class="viz-t">우유 산출 ÷ 간을 지난 공급 (비유 31일 이후)</p>
+      <p class="viz-s">1이면 딱 맞음, 1보다 작으면 공급이 남음. 점선이 1.0</p>
+      <div class="legend"><span><i style="background:var(--g1)"></i>Group 1</span><span><i style="background:var(--g2)"></i>Group 2</span></div>
+      <div id="ratioChart"></div>
+      <details><summary>표로 보기</summary>
+        <div class="tbl"><table>
+          <thead><tr><th>아미노산</th><th class="num">비유 이후</th><th class="num">비유 초기 (≤30일)</th></tr></thead>
+          <tbody>
+            <tr class="g1row"><td>His</td><td class="num">1.05</td><td class="num">1.64</td></tr>
+            <tr class="g1row"><td>Met</td><td class="num">1.06</td><td class="num">1.41</td></tr>
+            <tr class="g1row"><td>Phe</td><td class="num">0.98</td><td class="num">1.36</td></tr>
+            <tr class="g2row"><td>Thr</td><td class="num">0.86</td><td class="num">1.28</td></tr>
+            <tr class="g2row"><td>Lys</td><td class="num">0.73</td><td class="num">1.12</td></tr>
+            <tr class="g2row"><td>Val</td><td class="num">0.68</td><td class="num">1.08</td></tr>
+            <tr class="g2row"><td>Leu</td><td class="num">0.66</td><td class="num">1.00</td></tr>
+            <tr class="g2row"><td>Ile</td><td class="num">0.61</td><td class="num">0.94</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </div>
+    <ul>
+      <li><span class="pill g1">Group 1</span> 약 1.0. 간을 지난 양이 거의 그대로 우유가 됩니다. 여유분이 없습니다.</li>
+      <li><span class="pill g2">Group 2</span> 0.61~0.86. 우유에 필요한 것보다 더 들어와, 남는 몫이 분해됩니다.</li>
+      <li>그중 <strong>메티오닌만 1보다 유의하게 컸습니다</strong>. 저자들은 "공급이 약간 제한적일 수 있다"고 표현했습니다.</li>
+      <li>비유 초기에는 대부분 1을 넘었습니다. 먹은 것만으로는 부족해 몸 단백질을 꺼내 썼다는 뜻입니다.</li>
+    </ul>
+    <p class="src">Martineau 등 (2026) 표 2, 6961쪽</p>
+  </div>
+</article>
+
+<!-- 07 -->
+<article class="card" id="c07">
+  <div class="top">
+    <div class="no"><span>07</span><span>간이라는 거름망</span></div>
+    <h2>Group 1의 상당 부분은 유선에 닿기 전에 간에서 빠진다.</h2>
+  </div>
+  <div class="body">
+    <div class="tbl"><table>
+      <thead><tr><th>아미노산</th><th class="num">문맥 흡수 대비 간이 가져간 비율</th></tr></thead>
+      <tbody>
+        <tr class="g1row"><td>His</td><td class="num">26%</td></tr>
+        <tr class="g1row"><td>Met</td><td class="num">36%</td></tr>
+        <tr class="g1row"><td>Phe</td><td class="num">49%</td></tr>
+      </tbody>
+    </table></div>
+    <p>소장에서 흡수된 Group 1의 4분의 1에서 절반 가까이가 간에서 먼저 빠집니다. 그래서 <span class="hl">흡수량과 유선에 실제로 닿는 양 사이에 큰 차이</span>가 생깁니다.</p>
+    <div class="callout"><strong>간이 가져간 것이 모두 분해되지는 않는다</strong>Phe는 일부가 티로신(Tyr) 합성에, Met는 일부가 시스테인·항산화 물질 합성과 메틸기 공급에 쓰입니다. 이 몫을 반영하면 Phe의 실측 효율은 53%에서 73%로 올라갑니다.</div>
+    <p class="src">Martineau 등 (2026) 6958, 6961~6962쪽. 수치는 비유 31일 이후 평균</p>
+  </div>
+</article>
+
+<!-- 08 -->
+<article class="card" id="c08">
+  <div class="top">
+    <div class="no"><span>08</span><span>메티오닌의 추가 구멍</span></div>
+    <h2>메티오닌은 우유만 보고 계산하면 모자랄 수 있다.</h2>
+  </div>
+  <div class="body">
+    <div class="duo">
+      <div class="a" style="background:var(--soft)"><p class="note" style="margin:0">NASEM 방식 계산</p><div class="big">76<small>%</small></div></div>
+      <div class="b" style="background:var(--accent-soft)"><p class="note" style="margin:0">실제 측정</p><div class="big">63<small>%</small></div></div>
+    </div>
+    <p>비유 31일 이후 젖소에서 메티오닌의 실측 이용효율은 NASEM 계산보다 13%p 낮았습니다. 9종 중 이렇게 크게 어긋난 것은 메티오닌뿐이었습니다(Trp 제외).</p>
+    <p><strong>저자들이 제시한 이유</strong>: 간이 메티오닌 일부를 단백질이 아닌 곳에 씁니다.</p>
+    <ul>
+      <li><strong>시스테인 합성</strong>: 메티오닌의 황으로 만듭니다.</li>
+      <li><strong>항산화 물질</strong>: 간세포의 글루타티온 합성에 필요한 시스테인의 절반을 메티오닌이 공급합니다. 타우린도 여기서 나옵니다.</li>
+      <li><strong>메틸기 공급</strong>: SAM을 거쳐 약 100가지 메틸화 반응에 쓰입니다. 대부분 재생되지만 100%는 아닙니다.</li>
+    </ul>
+    <div class="callout"><strong>약 31%</strong>계산을 맞추려면 간이 가져간 메티오닌의 약 31%가 분해가 아니라 이런 기능에 쓰여야 합니다. 저자들은 NASEM의 Met 목표 효율을 낮춰야 할 수 있다고 결론지었습니다. 즉 같은 우유를 만드는 데 메티오닌이 더 필요할 수 있다는 뜻입니다.</div>
+    <p class="src">Martineau 등 (2026) 표 11, 6962쪽, 결론. 측정값의 변동이 커서 절대값 해석에 주의하라고 저자들이 밝힘</p>
+  </div>
+</article>
+
+<!-- 09 -->
+<article class="card" id="c09">
+  <div class="top">
+    <div class="no"><span>09</span><span>효율 읽는 법</span></div>
+    <h2>효율이 목표를 넘는다는 것은, 공급이 빠듯하다는 뜻이다.</h2>
+  </div>
+  <div class="body">
+    <p style="font-weight:700">이용효율 = 우유 등으로 나간 아미노산 ÷ 공급된 아미노산</p>
+    <div class="tbl"><table>
+      <thead><tr><th>예시 (His, 가상의 값)</th><th class="num">우유</th><th class="num">공급</th><th class="num">효율</th><th>목표 0.75와 비교</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td class="num">30 g</td><td class="num">50 g</td><td class="num">0.60</td><td>낮음 → 넉넉함</td></tr>
+        <tr><td>B</td><td class="num">30 g</td><td class="num">40 g</td><td class="num">0.75</td><td>적절함</td></tr>
+        <tr><td>C</td><td class="num">30 g</td><td class="num">35 g</td><td class="num over">0.86</td><td>넘음 → 빠듯함</td></tr>
+      </tbody>
+    </table></div>
+    <p>같은 우유를 만들 때 공급이 적을수록 효율 숫자는 올라갑니다. 효율이 높다는 것은 <span class="hl">남김없이 거의 다 써 버리고 있다</span>는 뜻이고, 여유가 없다는 신호입니다.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>NASEM 목표 효율</th><th>His</th><th>Met</th><th>Phe</th><th>Trp</th><th>Ile</th><th>Leu</th><th>Lys</th><th>Thr</th><th>Val</th></tr></thead>
+      <tbody><tr><td>%</td><td>75</td><td>73</td><td>60</td><td>86</td><td>71</td><td>73</td><td>72</td><td>64</td><td>74</td></tr></tbody>
+    </table></div>
+    <p class="note">목표가 100%가 아닌 이유: 흡수된 아미노산 일부는 간, 소화관, 근육 등에서 피할 수 없이 분해되거나 다른 용도로 쓰이기 때문입니다.</p>
+  </div>
+</article>
+
+<!-- 10 -->
+<article class="card" id="c10">
+  <div class="top">
+    <div class="no"><span>10</span><span>생산성이 높아지면</span></div>
+    <h2>통이 커지면 Group 1, 특히 메티오닌과 히스티딘부터 빠듯해진다.</h2>
+  </div>
+  <div class="body">
+    <p>브라질 12개 농장, 89개 우군(8,345두)을 유단백 수량으로 세 군으로 나누고 NASEM 모델로 아미노산 효율을 예측했습니다.</p>
+    <div class="viz">
+      <p class="viz-t">생산 수준별 예측 효율과 목표</p>
+      <p class="viz-s">유단백 수량 저 961 · 중 1,190 · 고 1,519 g/d. 점선이 NASEM 목표</p>
+      <div class="legend"><span><i style="background:var(--g1)"></i>His · Met (Group 1)</span></div>
+      <div id="clusterChart"></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>예측 효율</th><th class="num">저생산</th><th class="num">중생산</th><th class="num">고생산</th><th class="num">목표</th></tr></thead>
+      <tbody>
+        <tr class="g1row"><td>His</td><td class="num">0.75</td><td class="num over">0.80</td><td class="num over">0.88</td><td class="num">0.75</td></tr>
+        <tr class="g1row"><td>Met</td><td class="num">0.69</td><td class="num over">0.74</td><td class="num over">0.81</td><td class="num">0.73</td></tr>
+        <tr class="g1row"><td>Phe</td><td class="num">0.53</td><td class="num">0.57</td><td class="num over">0.63</td><td class="num">0.60</td></tr>
+        <tr class="g2row"><td>Lys</td><td class="num">0.66</td><td class="num">0.72</td><td class="num over">0.80</td><td class="num">0.72</td></tr>
+        <tr class="g2row"><td>Leu</td><td class="num">0.65</td><td class="num">0.70</td><td class="num over">0.77</td><td class="num">0.73</td></tr>
+        <tr class="g2row"><td>Ile</td><td class="num">0.58</td><td class="num">0.64</td><td class="num">0.71</td><td class="num">0.71</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li>생산 수준이 높을수록 모든 필수아미노산의 효율이 직선적으로 올랐습니다.</li>
+      <li><strong>저생산</strong>: 부족한 아미노산 없음.</li>
+      <li><strong>중생산</strong>: Met와 His만 목표를 넘었습니다. 대두박이 주 단백질원인 사료의 특성을 반영한다고 저자들은 봤습니다.</li>
+    </ul>
+    <p class="src">Carneiro 등 (2025) 표 2. 사료 평균 CP 17.4%, 대두박은 모든 사료의 주 단백질원</p>
+  </div>
+</article>
+
+<!-- 11 -->
+<article class="card" id="c11">
+  <div class="top">
+    <div class="no"><span>11</span><span>Group 1이 모자라면</span></div>
+    <h2>Group 1이 수위를 낮추면, Group 2까지 넘쳐 질소로 샌다.</h2>
+  </div>
+  <div class="body">
+    <p><strong>Group 2가 남는 이유는 두 가지입니다.</strong></p>
+    <ol class="steps">
+      <li><div><strong>많이 줘서 남는다</strong><br>사료 CP가 높아 처음부터 넘치게 공급되는 경우.</div></li>
+      <li><div><strong>못 써서 남는다</strong><br>Group 1이 모자라 유단백 합성이 멈추면, 함께 쓰였어야 할 Group 2가 쓰이지 못하고 남는 경우.</div></li>
+    </ol>
+    <div class="callout"><strong>사례: 메티오닌 없이 단백질만 높이면</strong>CP 16.8% 사료에 메티오닌 공급원이 없자 MUN과 요 중 요소·총 N 배출이 늘고, 겉보기 N 효율은 <strong>34.5% → 30.2%</strong>로 떨어졌으며 생산성은 개선되지 않았습니다. (Chen 등, 2011)</div>
+    <p>반대로 짧은 판(Group 1)을 높이면 수위가 올라가고, 넘치던 Group 2가 통 안에 담깁니다. <span class="hl">유단백은 늘고 질소 배출은 줄어듭니다.</span></p>
+    <p class="note">주의: "Group 1 부족 때문에 Group 2가 남았다"를 한 시험에서 직접 측정한 연구는 아직 없습니다. 남는 Group 2가 분해된다는 Martineau (2026)의 결과와 다른 시험들을 이은 해석입니다. 또 Group 2도 따로 유단백을 늘리는 효과가 있어(Yoder 등, 2020), "쓸모없어진다"보다 "덜 쓰인다"가 정확합니다.</p>
+  </div>
+</article>
+
+<!-- 12 -->
+<article class="card" id="c12">
+  <div class="top">
+    <div class="no"><span>12</span><span>고능력우의 통</span></div>
+    <h2>고능력우에서는 Group 1과 Group 2 모두 부족 신호를 보인다.</h2>
+  </div>
+  <div class="body">
+    <p>고생산군(유단백 1,519 g/d)에서는 <strong>Ile를 제외한 모든 필수아미노산</strong>이 목표 효율을 넘었습니다. Leu, Lys, Thr, Val 같은 Group 2도 포함됩니다.</p>
+    <div class="callout"><strong>저자들의 두 가지 해석</strong>
+      ① 어떤 필수아미노산이든 공급을 늘리면 유단백이 늘 수 있다.<br>
+      ② 고능력우가 모델이 가정한 것보다 아미노산을 더 효율적으로 쓴다.
+    </div>
+    <ul>
+      <li>NASEM 모델은 고생산군의 유단백을 과소 예측했습니다(오차 평균의 14.7%).</li>
+      <li>현재 소의 유전 능력이 모델 개발에 쓰인 소보다 높아졌을 가능성을 저자들이 언급했습니다.</li>
+      <li>고생산군일수록 사료에 쓴 단백질원 수가 많았습니다: 저 3.0 → 중 3.8 → 고 4.1개. 여러 단백질원을 조합하면 아미노산 구성이 좋아질 수 있습니다.</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>생산 수준</th><th>통의 상태</th></tr></thead>
+      <tbody>
+        <tr><td>중간</td><td>Group 1만 빠듯 → Group 2가 넘쳐 질소로</td></tr>
+        <tr><td>높음</td><td>둘 다 빠듯 → 남는 것보다 유단백 제한이 문제</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">Carneiro 등 (2025)</p>
+  </div>
+</article>
+
+<!-- 13 -->
+<article class="card" id="c13">
+  <div class="top">
+    <div class="no"><span>13</span><span>빠듯해지면 젖소는</span></div>
+    <h2>목표를 넘는 것은 당장의 문제라기보다, 여유가 없어졌다는 경고다.</h2>
+  </div>
+  <div class="body">
+    <ol class="steps">
+      <li><div><strong>아껴 쓴다</strong><br>분해를 줄이고 최대한 우유로 보냅니다. 겉으로는 변화가 거의 없습니다. MP를 낮춰도(Met·Lys 충분) 6주간 유량·유단백 차이가 없었던 시험도 있습니다(Park 등, 2026).</div></li>
+      <li><div><strong>저장분을 꺼내 쓴다</strong><br>몸 단백질을 동원합니다. His는 근육의 카르노신과 혈중 헤모글로빈에서도 나옵니다. 비유 초기에는 이 몸 공급이 필수아미노산 공급의 0.33(4~5일) → 0.10(29일)을 차지했습니다(Martineau 등, 2026).</div></li>
+      <li><div><strong>유단백 합성이 막힌다</strong><br>10주간 His가 부족하자 건물섭취량, 유량, 유단백 수량, 헤모글로빈이 떨어졌습니다(Giallongo 등, 2017).</div></li>
+      <li><div><strong>다른 아미노산이 질소로 샌다</strong><br>쓰이지 못한 Group 2 등이 분해되어 MUN과 요 N이 늘어납니다.</div></li>
+      <li><div><strong>(메티오닌이라면) 간 기능도 영향 가능</strong><br>메틸기 공급과 항산화 물질 합성이 함께 부족해질 수 있습니다. 직접 시험한 결과는 아직 없는 해석입니다.</div></li>
+    </ol>
+  </div>
+</article>
+
+<!-- 14 -->
+<article class="card" id="c14">
+  <div class="top">
+    <div class="no"><span>14</span><span>길게 보면</span></div>
+    <h2>번식, 지속성, 다음 산차에 대한 영향은 가능성은 있지만 근거가 아직 엇갈린다.</h2>
+  </div>
+  <div class="body">
+    <div class="tbl"><table>
+      <thead><tr><th>영향</th><th>근거</th><th>수준</th></tr></thead>
+      <tbody>
+        <tr><td>유단백·유량 감소</td><td>His 장기 결핍(Giallongo 2017), 저단백 장기 시험</td><td><span class="pill g2">확인됨</span></td></tr>
+        <tr><td>번식 (임신 유지)</td><td>RP Met로 경산우 임신 28~61일 손실 19.6% → 6.1% (Toledo 2017, 309두). 다른 시험은 효과 없음 (2019)</td><td><span class="pill warn">엇갈림</span></td></tr>
+        <tr><td>분만 간격</td><td>2산차 저단백 426일 vs 고단백 377일. 저자들은 영향이 작고 일관되지 않다고 정리</td><td><span class="pill warn">엇갈림</span></td></tr>
+        <tr><td>비유 지속성</td><td>직접 시험을 찾지 못함</td><td><span class="pill">근거 없음</span></td></tr>
+        <tr><td>다음 산차 생산성</td><td>3산차 초기 4주 유량 차이 없음 (CP 13.3/14.4/15.5%)</td><td><span class="pill">뚜렷하지 않음</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">분만 간격과 다음 산차 자료는 와게니겐의 2산차 장기 저단백 시험(van Ruitenbeek 등, Dijkstra·Bannink 참여)입니다. 이 시험의 사료는 아미노산을 따로 맞추지 않아, 아미노산 부족의 효과와 단백질 감소의 효과를 구분할 수 없습니다.</p>
+  </div>
+</article>
+
+<!-- 15 -->
+<article class="card cover" id="c15">
+  <div class="top">
+    <div class="no"><span>15</span><span>정리</span></div>
+    <h2>짧은 판은 채우고, 넘치는 판은 줄인다.</h2>
+    <p class="lead">새로운 통나무통으로 사료 보기</p>
+  </div>
+  <div class="body">
+    <div class="tbl" style="border-color:#3A3A3A"><table style="color:#F1F1F1">
+      <thead><tr><th style="background:#2A2A2A;color:#CFCFCF">생산 수준</th><th style="background:#2A2A2A;color:#CFCFCF">통의 상태</th><th style="background:#2A2A2A;color:#CFCFCF">접근</th></tr></thead>
+      <tbody>
+        <tr><td style="border-color:#3A3A3A">낮음</td><td style="border-color:#3A3A3A">대부분 넉넉, Group 2 넘침</td><td style="border-color:#3A3A3A">과잉 단백질을 줄여 질소 배출 감소</td></tr>
+        <tr><td style="border-color:#3A3A3A">중간</td><td style="border-color:#3A3A3A">Met·His 빠듯, Group 2 넘침</td><td style="border-color:#3A3A3A">Group 1(Met, His) 우선 보충</td></tr>
+        <tr><td>높음</td><td>Group 1과 2 모두 빠듯</td><td>전체 아미노산 공급과 균형, 단백질원 다양화</td></tr>
+      </tbody>
+    </table></div>
+    <ol>
+      <li>젖소에게 아미노산은 유단백의 재료이자, 남으면 질소로 새는 것이다.</li>
+      <li>Group 1(His, Met, Phe)은 간을 지난 뒤 여유가 없어 수위를 정한다.</li>
+      <li>메티오닌은 간에서 쓰이는 몫이 있어 계산보다 더 필요할 수 있다.</li>
+      <li>Group 1이 모자라면 Group 2까지 넘쳐 질소로 샌다.</li>
+      <li>생산성이 높을수록 통이 커져, 먼저 Met·His가, 나중에는 Group 2도 빠듯해진다.</li>
+    </ol>
+  </div>
+</article>
+
+<!-- REFS -->
+<article class="card" id="refs">
+  <div class="top"><div class="no"><span>R</span><span>참고문헌</span></div><h2 style="font-size:20px">참고문헌</h2></div>
+  <div class="body">
+    <ul class="refs">
+      <li>Martineau R, Ouellet DR, Lobley GE, Lapierre H (2026). Transorgan net fluxes of essential amino acids and their calculated efficiency of utilization in dairy cows: A meta-analysis. <em>J Dairy Sci</em> 109:6941–6967.</li>
+      <li>Carneiro JH, Rezende JPA, de Almeida R, Danes MAC (2025). Evaluation of the NASEM milk protein yield prediction model with data from Brazilian commercial farms. <em>JDS Commun</em> 6:65–68.</li>
+      <li>Chen ZH, Broderick GA, Luchini ND, Sloan BK, Devillard E (2011). Effect of feeding different sources of rumen-protected methionine on milk production and N-utilization in lactating dairy cows. <em>J Dairy Sci</em> 94.</li>
+      <li>Giallongo F, et al. (2017). Histidine deficiency has a negative effect on lactational performance of dairy cows. <em>J Dairy Sci</em> 100(4).</li>
+      <li>Huhtanen P, Hristov AN (2009). A meta-analysis of the effects of dietary protein concentration and degradability on milk protein yield and milk N efficiency in dairy cows. <em>J Dairy Sci</em> 92:3222–3232.</li>
+      <li>Lapierre H, Martineau R, Hanigan MD, Ouellet DR (2023). Review: How the efficiency of utilization of essential amino acids can be applied in dairy cow nutrition. <em>Animal</em> 17:100833.</li>
+      <li>NASEM (2021). Nutrient Requirements of Dairy Cattle, 8th rev. ed.</li>
+      <li>Park K, et al. (2026). <em>J Dairy Sci</em> 109:2578–2592.</li>
+      <li>Toledo MZ, et al. (2017). Effect of feeding rumen-protected methionine on productive and reproductive performance of dairy cows. <em>PLoS ONE</em> 12:e0189117.</li>
+      <li>van Ruitenbeek A, Parand E, van Laar H, van Knegsel A, Dijkstra J, Bannink A. Long term low protein in dairy cows (Wageningen Livestock Research report).</li>
+      <li>Yoder PS, Huang X, Teixeira IA, Cant JP, Hanigan MD (2020). <em>J Dairy Sci</em> 103:2387–2404.</li>
+    </ul>
+  </div>
+</article>
+
+<footer>학술부 교육 자료 · 공개 문헌 기반</footer>
+</main>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
+
+  /* ---------- Holstein spots in the margins ---------- */
+  var shapes=[
+    'M60 8C88 2 118 20 122 46C126 70 108 78 112 98C116 122 90 136 64 128C42 122 40 104 22 98C2 90 0 64 14 44C24 28 36 12 60 8Z',
+    'M40 10C70 0 104 12 112 36C118 56 100 62 108 82C116 104 96 120 70 116C50 113 46 98 28 96C8 94 0 74 6 54C12 34 18 18 40 10Z',
+    'M70 6C96 10 124 30 120 58C117 78 96 80 96 98C96 120 70 132 46 122C26 114 30 96 14 84C0 72 4 46 20 30C34 16 50 3 70 6Z',
+    'M30 20C52 4 92 4 112 22C128 36 118 54 126 70C134 88 118 108 92 106C72 104 68 90 50 92C28 94 8 82 6 62C4 44 14 32 30 20Z',
+    'M54 4C78 0 96 16 98 38C100 54 88 60 94 76C100 94 84 108 62 104C44 101 42 88 26 86C10 84 2 66 8 48C14 28 30 8 54 4Z'
+  ];
+  var layer=document.getElementById('spots');
+  function seeded(n){var x=Math.sin(n*9301+49297)*233280;return x-Math.floor(x);}
+  function draw(){
+    layer.innerHTML='';
+    var H=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);
+    var W=document.documentElement.clientWidth;
+    var colW=Math.min(680,W-36), side=(W-colW)/2;
+    var step=420, i=0;
+    for(var y=(side>120?40:360);y<H-80;y+=step){
+      [0,1].forEach(function(right){
+        var r=seeded(i+right*7+1), r2=seeded(i*3+right+5), r3=seeded(i*5+right+11);
+        if(r3<0.22){return;}               // skip some slots so spots stay sparse
+        var size=70+Math.round(r*130);       // 70–200px
+        var yy=y+Math.round(r2*step*0.7);
+        var x;
+        if(side>size*0.75){
+          // wide screen: inside the margin, partly off the page edge sometimes
+          var inset=Math.round(r2*(side-size*0.6))-size*0.25;
+          x=right? W-inset-size : inset;
+        } else {
+          // narrow screen: just peek in from the edge
+          size=Math.round(size*0.7); x=right? W-size*0.3 : -size*0.7;
+        }
+        var svg=el('svg',{viewBox:'0 0 130 140',width:size,height:Math.round(size*140/130)});
+        svg.style.left=x+'px';svg.style.top=yy+'px';
+        svg.style.transform='rotate('+Math.round((r-0.5)*120)+'deg)';
+        svg.appendChild(el('path',{d:shapes[(i+right*2)%shapes.length]}));
+        // occasional small satellite spot
+        if(r>0.55){var s=el('svg',{viewBox:'0 0 130 140',width:Math.round(size*0.32),height:Math.round(size*0.34)});
+          s.style.left=(x+(right?-size*0.22:size*0.95))+'px';s.style.top=(yy+size*0.9)+'px';
+          s.appendChild(el('path',{d:shapes[(i+3)%shapes.length]}));layer.appendChild(s);}
+        layer.appendChild(svg);
+      });
+      i++;
+    }
+    layer.style.height=H+'px';
+  }
+
+  /* ---------- Chart: post-liver ratio ---------- */
+  var ratio=[['His',1.05,1],['Met',1.06,1],['Phe',0.98,1],['Thr',0.86,2],['Lys',0.73,2],['Val',0.68,2],['Leu',0.66,2],['Ile',0.61,2]];
+  function drawRatio(){
+    var host=document.getElementById('ratioChart');host.innerHTML='';
+    var W=Math.max(260,host.clientWidth),L=44,R=46,T=4,row=30,bh=18,H=T+row*ratio.length+24,max=1.2;
+    var sx=function(v){return (W-L-R)*v/max;};
+    var svg=el('svg',{viewBox:'0 0 '+W+' '+H,width:W,height:H,role:'img','aria-label':'아미노산별 우유 산출 대비 간 통과 공급 비율'});
+    [0,0.4,0.8,1.2].forEach(function(t){var x=L+sx(t);svg.appendChild(el('line',{x1:x,x2:x,y1:T,y2:H-20,'class':'grid'}));svg.appendChild(el('text',{x:x,y:H-4,'text-anchor':'middle'},t.toFixed(1)));});
+    ratio.forEach(function(d,i){
+      var y=T+i*row+(row-bh)/2, w=sx(d[1]);
+      svg.appendChild(el('text',{x:L-8,y:y+bh/2+4,'text-anchor':'end','class':'c'},d[0]));
+      var p=el('path',{d:'M'+L+' '+y+'H'+(L+w-4)+'Q'+(L+w)+' '+y+' '+(L+w)+' '+(y+4)+'V'+(y+bh-4)+'Q'+(L+w)+' '+(y+bh)+' '+(L+w-4)+' '+(y+bh)+'H'+L+'Z','class':d[2]===1?'b1':'b2'});
+      p.appendChild(el('title',{},d[0]+' · '+d[1].toFixed(2)));
+      svg.appendChild(p);
+      var lx=L+w+6, rx=L+sx(1); if(lx<rx+4 && lx>rx-34){lx=rx+5;} svg.appendChild(el('text',{x:lx,y:y+bh/2+4,'class':'v'},d[1].toFixed(2)));
+    });
+    var x1=L+sx(1);svg.appendChild(el('line',{x1:x1,x2:x1,y1:T-2,y2:H-20,'class':'ref'}));
+    host.appendChild(svg);
+  }
+
+  /* ---------- Chart: His & Met by production cluster ---------- */
+  var clus=[['His',[0.75,0.80,0.88],0.75],['Met',[0.69,0.74,0.81],0.73]];
+  function drawClusters(){
+    var host=document.getElementById('clusterChart');host.innerHTML='';
+    var W=Math.max(260,host.clientWidth),H=210,L=34,R=8,T=14,B=44,lo=0.5,hi=0.9,base=H-B;
+    var sy=function(v){return (H-T-B)*(v-lo)/(hi-lo);};
+    var svg=el('svg',{viewBox:'0 0 '+W+' '+H,width:W,height:H,role:'img','aria-label':'생산 수준별 His와 Met 예측 효율과 목표'});
+    [0.5,0.6,0.7,0.8,0.9].forEach(function(t){var y=base-sy(t);svg.appendChild(el('line',{x1:L,x2:W-R,y1:y,y2:y,'class':'grid'}));svg.appendChild(el('text',{x:L-6,y:y+4,'text-anchor':'end'},t.toFixed(1)));});
+    var panel=(W-L-R)/2, bw=Math.min(30,panel/6), names=['저','중','고'];
+    clus.forEach(function(c,pi){
+      var x0=L+panel*pi, gap=(panel-bw*3)/4;
+      c[1].forEach(function(v,j){
+        var x=x0+gap*(j+1)+bw*j, h=sy(v), t=base-h;
+        var p=el('path',{d:'M'+x+' '+base+'V'+(t+4)+'Q'+x+' '+t+' '+(x+4)+' '+t+'H'+(x+bw-4)+'Q'+(x+bw)+' '+t+' '+(x+bw)+' '+(t+4)+'V'+base+'Z','class':'b1','opacity':v>c[2]?1:0.45});
+        p.appendChild(el('title',{},c[0]+' · '+names[j]+'생산 · '+v.toFixed(2)));
+        svg.appendChild(p);
+        svg.appendChild(el('text',{x:x+bw/2,y:t-6,'text-anchor':'middle','class':'v'},v.toFixed(2)));
+        svg.appendChild(el('text',{x:x+bw/2,y:base+16,'text-anchor':'middle'},names[j]));
+      });
+      var yt=base-sy(c[2]);
+      svg.appendChild(el('line',{x1:x0+gap*0.5,x2:x0+panel-gap*0.5,y1:yt,y2:yt,'class':'ref'}));
+      svg.appendChild(el('text',{x:x0+panel/2,y:H-6,'text-anchor':'middle','class':'c'},c[0]+' (목표 '+c[2].toFixed(2)+')'));
+    });
+    host.appendChild(svg);
+  }
+
+  function all(){drawRatio();drawClusters();draw();}
+  all();
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(all,150);});
+  window.addEventListener('load',draw);
+})();
+</script>
+</body>
+</html>
